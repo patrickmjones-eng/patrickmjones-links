@@ -54,7 +54,8 @@ Add these in the repository’s **Settings → Secrets and variables → Actions
 - Secret: `CLOUDFLARE_ACCOUNT_ID`
 - Variable: `CLOUDFLARE_PAGES_PROJECT` — defaults to `patrickmjones-links` if unset
 
-The first deploy creates the Pages project if it does not exist. Then add
-`pmj.link` as a custom domain on the Pages project in the Cloudflare dashboard.
-Because the zone is already in Cloudflare, the required DNS record is created
-automatically.
+The workflow deploys to a Cloudflare Pages project named
+`patrickmjones-links` (override it with the `CLOUDFLARE_PAGES_PROJECT`
+variable). Create that Pages project in the Cloudflare dashboard first, then add
+`pmj.link` as a custom domain on it. Because the zone is already in Cloudflare,
+the required DNS record is created automatically.
