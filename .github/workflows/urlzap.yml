@@ -65,3 +65,36 @@ jobs:
             echo
             echo "Attached ${CUSTOM_DOMAIN} to ${PROJECT_NAME}"
           fi
+
+      - name: Ensure DNS record
+        if: steps.cloudflare.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CUSTOM_DOMAIN: pmj.link
+          PAGES_HOSTNAME: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'patrickmjones-links' }}.pages.dev
+        run: |
+          set -euo pipefail
+          api="https://api.cloudflare.com/client/v4"
+          auth=(-H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}")
+
+          zone_id=$(curl -sS --fail-with-body "${auth[@]}" \
+            "${api}/zones?name=${CUSTOM_DOMAIN}" | jq -r '.result[0].id // empty')
+          if [ -z "$zone_id" ]; then
+            echo "No Cloudflare zone found for ${CUSTOM_DOMAIN}"
+            exit 1
+          fi
+
+          records=$(curl -sS --fail-with-body "${auth[@]}" \
+            "${api}/zones/${zone_id}/dns_records?name=${CUSTOM_DOMAIN}")
+          if echo "$records" | jq -e '(.result // [] | length) > 0' >/dev/null; then
+            echo "DNS record already exists:"
+            echo "$records" | jq -r '.result[] | "\(.type) \(.name) -> \(.content) (proxied=\(.proxied))"'
+            exit 0
+          fi
+
+          curl -sS --fail-with-body "${auth[@]}" \
+            -H 'Content-Type: application/json' \
+            -X POST "${api}/zones/${zone_id}/dns_records" \
+            --data "{\"type\":\"CNAME\",\"name\":\"${CUSTOM_DOMAIN}\",\"content\":\"${PAGES_HOSTNAME}\",\"proxied\":true}"
+          echo
+          echo "Created CNAME ${CUSTOM_DOMAIN} -> ${PAGES_HOSTNAME}"
