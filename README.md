@@ -30,12 +30,13 @@ urlzap writes a small `index.html` for each key containing a
 
 ## Local preview
 
-Install urlzap:
+Download the archive for your OS and architecture from the
+[urlzap releases page](https://github.com/brunoluiz/urlzap/releases), extract it,
+and put the `urlzap` binary on your `PATH` (for example in `~/.local/bin`).
 
-```sh
-brew tap brunoluiz/urlzap
-brew install urlzap
-```
+The tap referenced by urlzap's own README (`brunoluiz/urlzap`) no longer exists.
+The current tap is `brunoluiz/tap`, but its formula is still v1.0.0 and only
+ships a macOS amd64 binary, so use the release binary on Apple silicon.
 
 Generate the site into `public/` and serve it:
 
