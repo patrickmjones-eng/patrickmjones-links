@@ -80,8 +80,8 @@ jobs:
           zone_id=$(curl -sS --fail-with-body "${auth[@]}" \
             "${api}/zones?name=${CUSTOM_DOMAIN}" | jq -r '.result[0].id // empty')
           if [ -z "$zone_id" ]; then
-            echo "No Cloudflare zone found for ${CUSTOM_DOMAIN}"
-            exit 1
+            echo "::warning::No Cloudflare zone access for ${CUSTOM_DOMAIN}; add a proxied CNAME to ${PAGES_HOSTNAME} manually."
+            exit 0
           fi
 
           records=$(curl -sS --fail-with-body "${auth[@]}" \
