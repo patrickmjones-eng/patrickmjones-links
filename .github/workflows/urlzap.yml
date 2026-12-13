@@ -1,0 +1,32 @@
+name: urlzap
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare output
+        run: |
+          mkdir -p public
+          cp CNAME public/CNAME
+          touch public/.nojekyll
+
+      - name: Generate redirects
+        uses: brunoluiz/urlzap-github-action@v1
+
+      - name: Deploy to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: public
+          clean: true

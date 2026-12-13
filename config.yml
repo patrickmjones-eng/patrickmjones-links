@@ -1,0 +1,9 @@
+# urlzap configuration
+# Docs: https://github.com/brunoluiz/urlzap
+#
+# Each key becomes a redirect at https://pmj.link/<key>/.
+# Nested keys create nested paths, e.g. social/github.
+path: './public'
+disableMetaFetch: false
+
+urls: {}
