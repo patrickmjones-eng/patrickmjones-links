@@ -51,12 +51,15 @@ Then open `http://localhost:8000/` or `http://localhost:8000/<key>/`.
 
 Add these in the repository’s **Settings → Secrets and variables → Actions**:
 
-- Secret: `CLOUDFLARE_API_TOKEN` — token with Cloudflare Pages edit permission
+- Secret: `CLOUDFLARE_API_TOKEN` — token with Cloudflare Pages edit permission,
+  plus Zone read and DNS edit if the workflow should manage the `pmj.link` record
 - Secret: `CLOUDFLARE_ACCOUNT_ID`
-- Variable: `CLOUDFLARE_PAGES_PROJECT` — defaults to `patrickmjones-links` if unset
+- Variable: `CLOUDFLARE_PAGES_PROJECT` — defaults to `pmj-links` if unset
 
-The workflow deploys to a Cloudflare Pages project named
-`patrickmjones-links` (override it with the `CLOUDFLARE_PAGES_PROJECT`
-variable). Create that Pages project in the Cloudflare dashboard first, then add
-`pmj.link` as a custom domain on it. Because the zone is already in Cloudflare,
-the required DNS record is created automatically.
+The workflow deploys to the Cloudflare Pages project named `pmj-links`
+(override it with the `CLOUDFLARE_PAGES_PROJECT` variable) and attaches
+`pmj.link` as a custom domain. If the token can access the `pmj.link` zone, it
+also creates the proxied CNAME to `pmj-links.pages.dev`. Otherwise, add that
+CNAME manually in the Cloudflare DNS dashboard. DNS and certificate activation
+can take a few minutes, occasionally longer; use
+`https://pmj-links.pages.dev/` in the meantime.

@@ -41,14 +41,14 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy public --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT || 'patrickmjones-links' }} --branch=${{ github.ref_name }}
+          command: pages deploy public --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT || 'pmj-links' }} --branch=${{ github.ref_name }}
 
       - name: Attach custom domain
         if: steps.cloudflare.outputs.ready == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          PROJECT_NAME: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'patrickmjones-links' }}
+          PROJECT_NAME: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'pmj-links' }}
           CUSTOM_DOMAIN: pmj.link
         run: |
           set -euo pipefail
@@ -71,7 +71,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CUSTOM_DOMAIN: pmj.link
-          PAGES_HOSTNAME: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'patrickmjones-links' }}.pages.dev
+          PAGES_HOSTNAME: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'pmj-links' }}.pages.dev
         run: |
           set -euo pipefail
           api="https://api.cloudflare.com/client/v4"
